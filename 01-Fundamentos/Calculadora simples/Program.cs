@@ -26,7 +26,8 @@
                 Console.WriteLine("Digite o numero da operação: ");
                 int operation = Convert.ToInt32(Console.ReadLine());
 
-                double result = 0;
+                 double result = 0;
+                 bool operacaoValida = true;
 
                 //Condições
                 if (operation == 1)
@@ -50,16 +51,21 @@
                     }
                     else
                     {
-                        Console.WriteLine("Erro: não pode dividir numero por zero ");
+                            Console.WriteLine("Erro: não pode dividir numero por zero ");
+                            operacaoValida = false;
                     }
                 }
 
                 else
                 {
-                    Console.WriteLine("Operação INvalida");
+                       Console.WriteLine("Operação inválida");
+                       operacaoValida = false;
                 }
 
-                Console.WriteLine("\nO resultado é: " + result + "\n");
+               if (operacaoValida)
+                {
+                    Console.WriteLine("\nO resultado é: " + result + "\n");
+                }
 
                 Console.WriteLine("\nDESEJA REALIZAR outra operação (s/n) ? ");
                 string response = Console.ReadLine();
